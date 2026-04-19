@@ -1,0 +1,49 @@
+<div class="container">
+  <div *ngIf="procesos.length === 0">
+  Cargando procesos...
+</div>
+  <!-- INFO USUARIO -->
+  <div class="card">
+    <h3>Información del Usuario</h3>
+    <div class="row">
+      <div>Nombre: XXXXX</div>
+      <div>Apellido: XXXXX</div>
+      <div>Identificación: XXXXX</div>
+      <div>Deuda: $ XXXXX</div>
+    </div>
+  </div>
+
+  <!-- PROCESOS -->
+  <div class="card">
+
+    <h3>Procesos Legales</h3>
+
+    <div class="row">
+      <input placeholder="Buscar proceso">
+      <button class="btn-primary" routerLink="/create">Crear Proceso +</button>
+    </div>
+
+    <div *ngFor="let p of procesos" class="item">
+      
+      <div class="row">
+        <div>
+          <b>{{p.nombre}}</b><br>
+          Estado: {{p.estado}}<br>
+          Abogado: {{p.abogado}}
+        </div>
+
+        <div>
+          <button 
+  class="btn-success" 
+  [routerLink]="['/detail', p.id]">
+  Ver detalle
+</button>
+          <button class="btn-warning">Modificar</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

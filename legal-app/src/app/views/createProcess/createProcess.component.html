@@ -1,0 +1,28 @@
+<div class="container">
+
+  <div class="card">
+
+    <h3>Crear Proceso</h3>
+
+    <div>
+      <label>Nombre</label><br>
+      <input [(ngModel)]="nuevo.nombre">
+    </div>
+
+    <div>
+      <label>Estado</label><br>
+      <input [(ngModel)]="nuevo.estado">
+    </div>
+
+    <div>
+      <label>Abogado</label><br>
+      <input [(ngModel)]="nuevo.abogado">
+    </div>
+
+    <br>
+
+    <button class="btn-primary" (click)="crear()">Guardar</button>
+
+  </div>
+
+</div>

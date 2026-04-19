@@ -1,0 +1,30 @@
+<div class="container" *ngIf="proceso">
+
+  <div class="card">
+    <h3>Detalle del Proceso</h3>
+
+    <p><b>Nombre:</b> {{proceso.nombre}}</p>
+    <p><b>Estado:</b> {{proceso.estado}}</p>
+    <p><b>Abogado:</b> {{proceso.abogado}}</p>
+  </div>
+
+  <!-- SECCIONES (simulación wireframe) -->
+  <div class="card">
+    <h4>Etapas del proceso</h4>
+    <p>Tabla simulada...</p>
+    <button class="btn-primary">Agregar etapa</button>
+  </div>
+
+  <div class="card">
+    <h4>Gastos</h4>
+    <p>Tabla simulada...</p>
+    <button class="btn-primary">Agregar gasto</button>
+  </div>
+
+  <div class="card">
+    <h4>Embargos</h4>
+    <p>Tabla simulada...</p>
+    <button class="btn-primary">Agregar embargo</button>
+  </div>
+
+</div>
