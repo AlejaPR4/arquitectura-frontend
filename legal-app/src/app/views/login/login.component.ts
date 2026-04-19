@@ -1,10 +1,25 @@
 import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [RouterModule],
+  imports: [FormsModule],
   templateUrl: './login.component.html'
 })
-export class LoginComponent {}
+export class LoginComponent {
+
+  usuario = '';
+  password = '';
+
+  constructor(private router: Router) {}
+
+  login() {
+    if (this.usuario === 'abogado' && this.password === 'abogado1234') {
+      this.router.navigate(['/list']);
+    } else {
+      alert('Credenciales incorrectas');
+    }
+  }
+}

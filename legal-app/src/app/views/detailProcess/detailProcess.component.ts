@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { ChangeDetectorRef } from '@angular/core';
 import { ProcesoViewModel } from '../../viewmodels/proceso.viewmodel';
 import { Proceso } from '../../models/proceso.model';
 
@@ -16,7 +17,8 @@ export class DetailProcessComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private vm: ProcesoViewModel
+    private vm: ProcesoViewModel,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit() {
@@ -27,5 +29,6 @@ export class DetailProcessComponent implements OnInit {
   this.vm.procesoSeleccionado$.subscribe(data => {
     this.proceso = data;
   });
+  this.cdr.detectChanges(); 
 }
 }

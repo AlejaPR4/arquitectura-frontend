@@ -1,45 +1,48 @@
 <div class="container">
-  <div *ngIf="procesos.length === 0">
-  Cargando procesos...
-</div>
+
   <!-- INFO USUARIO -->
   <div class="card">
     <h3>Información del Usuario</h3>
+
     <div class="row">
-      <div>Nombre: XXXXX</div>
-      <div>Apellido: XXXXX</div>
-      <div>Identificación: XXXXX</div>
-      <div>Deuda: $ XXXXX</div>
+      <div><b>Nombre:</b> XXXXX</div>
+      <div><b>Apellido:</b> XXXXX</div>
+      <div><b>Identificación:</b> XXXXX</div>
+      <div><b>Deuda:</b> $ XXXXX</div>
     </div>
   </div>
 
   <!-- PROCESOS -->
   <div class="card">
 
-    <h3>Procesos Legales</h3>
-
-    <div class="row">
-      <input placeholder="Buscar proceso">
+    <div class="row" style="margin-bottom:15px;">
+      <h3>Procesos Legales</h3>
       <button class="btn-primary" routerLink="/create">Crear Proceso +</button>
     </div>
 
+    <input placeholder="Buscar proceso" style="margin-bottom:10px;">
+
     <div *ngFor="let p of procesos" class="item">
-      
+
       <div class="row">
-        <div>
-          <b>{{p.nombre}}</b><br>
-          Estado: {{p.estado}}<br>
-          Abogado: {{p.abogado}}
+
+        <!-- INFO -->
+        <div class="info">
+          <div class="title">{{p.nombre}}</div>
+          <div>Estado: {{p.estado}}</div>
+          <div>Abogado: {{p.abogado}}</div>
         </div>
 
-        <div>
-          <button 
-  class="btn-success" 
-  [routerLink]="['/detail', p.id]">
-  Ver detalle
-</button>
-          <button class="btn-warning">Modificar</button>
+        <!-- BOTONES -->
+        <div class="actions">
+          <button class="btn-success" [routerLink]="['/detail', p.id]">
+            Ver detalle
+          </button>
+          <button class="btn-warning">
+            Modificar
+          </button>
         </div>
+
       </div>
 
     </div>
