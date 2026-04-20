@@ -7,8 +7,42 @@ app.use(express.json());
 
 // ============ DATOS MOCK ============
 let procesos = [
-  { id: 1, nombre: "Demanda laboral", estado: "Activo", abogado: "Juan García", juzgado: "Juzgado Civil No. 12", monto: "150000.50" },
-  { id: 2, nombre: "Proceso de divorcio", estado: "Finalizado", abogado: "María López", juzgado: "Juzgado de Familia No. 5", monto: "350000.00" }
+  { 
+    id: 1, 
+    nombre: "Demanda laboral", 
+    estado: "Activo", 
+    abogado: "Juan García", 
+    juzgado: "Juzgado Civil No. 12", 
+    monto: "150000.50",
+    etapas: [
+      { id: 1, procesoId: 1, nombre: "Presentación", observaciones: "Demanda presentada ante el juzgado", fechaInicial: "2024-01-15", fechaCierre: "2024-01-20" },
+      { id: 2, procesoId: 1, nombre: "Admisión", observaciones: "Juzgado admite la demanda", fechaInicial: "2024-01-21", fechaCierre: "2024-02-10" }
+    ],
+    gastos: [
+      { id: 1, procesoId: 1, tipo: "Honorarios abogado", fechaGasto: "2024-01-15", valor: 5000, realizadoPor: "Despacho Legal" },
+      { id: 2, procesoId: 1, tipo: "Tasas judiciales", fechaGasto: "2024-01-16", valor: 2500, realizadoPor: "Juzgado Civil" }
+    ],
+    embargos: [
+      { id: 1, procesoId: 1, tipoBien: "Vehículo", valorBien: 25000000, fechaEmbargo: "2024-03-01", descripcion: "Toyota Corolla modelo 2020" }
+    ]
+  },
+  { 
+    id: 2, 
+    nombre: "Proceso de divorcio", 
+    estado: "Finalizado", 
+    abogado: "María López", 
+    juzgado: "Juzgado de Familia No. 5", 
+    monto: "350000.00",
+    etapas: [
+      { id: 3, procesoId: 2, nombre: "Demanda", observaciones: "Se presenta demanda de divorcio", fechaInicial: "2023-06-01", fechaCierre: "2023-06-15" },
+      { id: 4, procesoId: 2, nombre: "Sentencia", observaciones: "Sentencia de divorcio dictada", fechaInicial: "2024-01-10", fechaCierre: "2024-01-15" }
+    ],
+    gastos: [
+      { id: 3, procesoId: 2, tipo: "Honorarios abogado", fechaGasto: "2023-06-01", valor: 8000, realizadoPor: "Despacho Legal López" },
+      { id: 4, procesoId: 2, tipo: "Peritajes", fechaGasto: "2023-08-20", valor: 3500, realizadoPor: "Perito Independiente" }
+    ],
+    embargos: []
+  }
 ];
 
 // ============ UTILIDADES DE VALIDACIÓN ============
@@ -228,6 +262,153 @@ app.delete('/procesos/:id', (req, res) => {
     mensaje: 'Proceso eliminado exitosamente',
     proceso: procesoEliminado
   });
+});
+
+// ============ ENDPOINTS PARA ETAPAS ============
+
+/**
+ * POST /procesos/:id/etapas - Crea una nueva etapa para un proceso
+ */
+app.post('/procesos/:id/etapas', (req, res) => {
+  const procesoId = parseInt(req.params.id);
+  const proceso = procesos.find(p => p.id === procesoId);
+  
+  if (!proceso) {
+    return res.status(404).json({ error: 'Proceso no encontrado' });
+  }
+
+  if (!proceso.etapas) proceso.etapas = [];
+  
+  const nueva = {
+    id: Math.max(...proceso.etapas.map(e => e.id || 0), 0) + 1,
+    procesoId: procesoId,
+    nombre: req.body.nombre,
+    observaciones: req.body.observaciones,
+    fechaInicial: req.body.fechaInicial,
+    fechaCierre: req.body.fechaCierre
+  };
+  
+  proceso.etapas.push(nueva);
+  res.status(201).json(nueva);
+});
+
+/**
+ * DELETE /procesos/:procesoId/etapas/:etapaId - Elimina una etapa
+ */
+app.delete('/procesos/:procesoId/etapas/:etapaId', (req, res) => {
+  const procesoId = parseInt(req.params.procesoId);
+  const etapaId = parseInt(req.params.etapaId);
+  
+  const proceso = procesos.find(p => p.id === procesoId);
+  if (!proceso || !proceso.etapas) {
+    return res.status(404).json({ error: 'Proceso no encontrado' });
+  }
+  
+  const index = proceso.etapas.findIndex(e => e.id === etapaId);
+  if (index === -1) {
+    return res.status(404).json({ error: 'Etapa no encontrada' });
+  }
+  
+  const etapaEliminada = proceso.etapas.splice(index, 1)[0];
+  res.status(200).json({ mensaje: 'Etapa eliminada', etapa: etapaEliminada });
+});
+
+// ============ ENDPOINTS PARA GASTOS ============
+
+/**
+ * POST /procesos/:id/gastos - Crea un nuevo gasto para un proceso
+ */
+app.post('/procesos/:id/gastos', (req, res) => {
+  const procesoId = parseInt(req.params.id);
+  const proceso = procesos.find(p => p.id === procesoId);
+  
+  if (!proceso) {
+    return res.status(404).json({ error: 'Proceso no encontrado' });
+  }
+
+  if (!proceso.gastos) proceso.gastos = [];
+  
+  const nuevo = {
+    id: Math.max(...proceso.gastos.map(g => g.id || 0), 0) + 1,
+    procesoId: procesoId,
+    tipo: req.body.tipo,
+    fechaGasto: req.body.fechaGasto,
+    valor: parseFloat(req.body.valor),
+    realizadoPor: req.body.realizadoPor
+  };
+  
+  proceso.gastos.push(nuevo);
+  res.status(201).json(nuevo);
+});
+
+/**
+ * DELETE /procesos/:procesoId/gastos/:gastoId - Elimina un gasto
+ */
+app.delete('/procesos/:procesoId/gastos/:gastoId', (req, res) => {
+  const procesoId = parseInt(req.params.procesoId);
+  const gastoId = parseInt(req.params.gastoId);
+  
+  const proceso = procesos.find(p => p.id === procesoId);
+  if (!proceso || !proceso.gastos) {
+    return res.status(404).json({ error: 'Proceso no encontrado' });
+  }
+  
+  const index = proceso.gastos.findIndex(g => g.id === gastoId);
+  if (index === -1) {
+    return res.status(404).json({ error: 'Gasto no encontrado' });
+  }
+  
+  const gastoEliminado = proceso.gastos.splice(index, 1)[0];
+  res.status(200).json({ mensaje: 'Gasto eliminado', gasto: gastoEliminado });
+});
+
+// ============ ENDPOINTS PARA EMBARGOS ============
+
+/**
+ * POST /procesos/:id/embargos - Crea un nuevo embargo para un proceso
+ */
+app.post('/procesos/:id/embargos', (req, res) => {
+  const procesoId = parseInt(req.params.id);
+  const proceso = procesos.find(p => p.id === procesoId);
+  
+  if (!proceso) {
+    return res.status(404).json({ error: 'Proceso no encontrado' });
+  }
+
+  if (!proceso.embargos) proceso.embargos = [];
+  
+  const nuevo = {
+    id: Math.max(...proceso.embargos.map(e => e.id || 0), 0) + 1,
+    procesoId: procesoId,
+    tipoBien: req.body.tipoBien,
+    valorBien: parseFloat(req.body.valorBien),
+    fechaEmbargo: req.body.fechaEmbargo,
+    descripcion: req.body.descripcion
+  };
+  
+  proceso.embargos.push(nuevo);
+  res.status(201).json(nuevo);
+});
+
+/**
+ * DELETE /procesos/:procesoId/embargos/:embargoId - Elimina un embargo
+ */
+app.delete('/procesos/:procesoId/embargos/:embargoId', (req, res) => {
+  const procesoId = parseInt(req.params.procesoId);
+  const embargoId = parseInt(req.params.embargoId);
+  
+  const proceso = procesos.find(p => p.id === procesoId);
+  if (!proceso || !proceso.embargos) {
+    return res.status(404).json({ error: 'Proceso no encontrado' });
+  }
+  
+  const index = proceso.embargos.findIndex(e => e.id === embargoId);
+  if (index === -1) {
+    return res.status(404).json({ error: 'Embargo no encontrado' });
+  }
+  
+  const embargoEliminado = proceso.embargos.splice(index, 1)[0];
+  res.status(200).json({ mensaje: 'Embargo eliminado', embargo: embargoEliminado });
 });
 
 // ============ MANEJO DE ERRORES ============
