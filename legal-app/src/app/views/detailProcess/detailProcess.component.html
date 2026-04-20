@@ -1,29 +1,231 @@
-<div class="container" *ngIf="proceso">
+<div class="container">
 
-  <div class="card">
-    <h3>Información del Proceso</h3>
+  <!-- ESTADO: CARGANDO -->
+  <div *ngIf="(vm.loading$ | async)" class="state-container loading">
+    <div class="spinner"></div>
+    <p>Cargando proceso...</p>
+  </div>
 
-    <div class="row">
-      <div><b>Estado:</b> {{proceso.estado}}</div>
-      <div><b>Abogado:</b> {{proceso.abogado}}</div>
-      <div><b>Juzgado:</b> {{proceso.juzgado}}</div>
-      <div><b>Monto:</b> ${{proceso.monto}}</div>
+  <!-- ESTADO: ERROR -->
+  <div *ngIf="(vm.error$ | async) as error" class="state-container error">
+    <p class="error-icon">⚠️</p>
+    <p class="error-message">{{ error }}</p>
+    <button class="btn-secondary" [routerLink]="['/list']">
+      Volver al listado
+    </button>
+  </div>
+
+  <!-- ESTADO: PROCESO VACÍO / NO ENCONTRADO -->
+  <div *ngIf="(!(vm.loading$ | async) && !(vm.error$ | async) && !(vm.procesoSeleccionado$ | async))" class="state-container empty">
+    <p class="empty-icon">📭</p>
+    <p class="empty-message">No se encontró el proceso</p>
+    <button class="btn-secondary" [routerLink]="['/list']">
+      Volver al listado
+    </button>
+  </div>
+
+  <!-- ESTADO: PROCESO CARGADO -->
+  <div *ngIf="(vm.procesoSeleccionado$ | async) as proceso">
+
+    <!-- ============ INFORMACIÓN DEL PROCESO ============ -->
+    <div class="card">
+      <h3>Información del Proceso</h3>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="label">Estado:</span>
+          <span class="value">{{proceso.estado}}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Abogado:</span>
+          <span class="value">{{proceso.abogado}}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Juzgado:</span>
+          <span class="value">{{proceso.juzgado}}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Monto a Conciliar:</span>
+          <span class="value">${{proceso.monto}}</span>
+        </div>
+      </div>
+      <div style="margin-top: 15px;">
+        <button class="btn-primary" [routerLink]="['/edit', proceso.id]">
+          Editar Proceso
+        </button>
+        <button class="btn-secondary" [routerLink]="['/list']" style="margin-left: 10px;">
+          Volver al listado
+        </button>
+      </div>
     </div>
-  </div>
 
-  <div class="card">
-    <h4>Etapas</h4>
-    <button class="btn-primary">Agregar</button>
-  </div>
+    <!-- ============ ETAPAS LEGALES ============ -->
+    <div class="card">
+      <h3>Etapas Legales</h3>
+      
+      <div class="search-bar">
+        <input type="text" placeholder="Buscar Etapa" (keyup)="filtrarEtapas($event.target.value)">
+        <span class="icon">🔍</span>
+      </div>
 
-  <div class="card">
-    <h4>Gastos</h4>
-    <button class="btn-primary">Agregar</button>
-  </div>
+      <button class="btn-create" (click)="mostrarFormEtapa()">
+        Crear Etapa <span class="icon">+</span>
+      </button>
 
-  <div class="card">
-    <h4>Embargos</h4>
-    <button class="btn-primary">Agregar</button>
+      <!-- Formulario crear etapa -->
+      <div *ngIf="mostrandoFormEtapa" class="form-modal">
+        <div class="form-content">
+          <h4>Nueva Etapa</h4>
+          <input type="text" placeholder="Nombre" [(ngModel)]="nuevaEtapa.nombre" class="form-input">
+          <textarea placeholder="Observaciones" [(ngModel)]="nuevaEtapa.observaciones" class="form-input"></textarea>
+          <input type="date" [(ngModel)]="nuevaEtapa.fechaInicial" class="form-input">
+          <input type="date" [(ngModel)]="nuevaEtapa.fechaCierre" class="form-input">
+          <div class="form-buttons">
+            <button class="btn-success" (click)="guardarEtapa()">Guardar</button>
+            <button class="btn-secondary" (click)="cancelarFormEtapa()">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla etapas -->
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Etapa</th>
+            <th>Observaciones</th>
+            <th>Fecha Inicial</th>
+            <th>Fecha Cierre</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let etapa of etapasFiltradas">
+            <td>{{etapa.nombre}}</td>
+            <td>{{etapa.observaciones}}</td>
+            <td>{{etapa.fechaInicial}}</td>
+            <td>{{etapa.fechaCierre}}</td>
+            <td>
+              <button class="btn-delete" (click)="vm.eliminarEtapa(etapa.id)">🗑️</button>
+            </td>
+          </tr>
+          <tr *ngIf="!(etapasFiltradas && etapasFiltradas.length)">
+            <td colspan="5" class="empty-cell">No hay etapas registradas</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ============ GASTOS LEGALES ============ -->
+    <div class="card">
+      <h3>Gastos Legales</h3>
+      
+      <div class="search-bar">
+        <input type="text" placeholder="Buscar Gasto" (keyup)="filtrarGastos($event.target.value)">
+        <span class="icon">🔍</span>
+      </div>
+
+      <button class="btn-create" (click)="mostrarFormGasto()">
+        Crear Gasto <span class="icon">+</span>
+      </button>
+
+      <!-- Formulario crear gasto -->
+      <div *ngIf="mostrandoFormGasto" class="form-modal">
+        <div class="form-content">
+          <h4>Nuevo Gasto</h4>
+          <input type="text" placeholder="Tipo de Gasto" [(ngModel)]="nuevoGasto.tipo" class="form-input">
+          <input type="date" [(ngModel)]="nuevoGasto.fechaGasto" class="form-input">
+          <input type="number" placeholder="Valor" [(ngModel)]="nuevoGasto.valor" class="form-input">
+          <input type="text" placeholder="Realizado por" [(ngModel)]="nuevoGasto.realizadoPor" class="form-input">
+          <div class="form-buttons">
+            <button class="btn-success" (click)="guardarGasto()">Guardar</button>
+            <button class="btn-secondary" (click)="cancelarFormGasto()">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla gastos -->
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Gasto</th>
+            <th>Fecha Gasto</th>
+            <th>Valor</th>
+            <th>Realizado por</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let gasto of gastosFiltrados">
+            <td>{{gasto.tipo}}</td>
+            <td>{{gasto.fechaGasto}}</td>
+            <td>${{gasto.valor}}</td>
+            <td>{{gasto.realizadoPor}}</td>
+            <td>
+              <button class="btn-delete" (click)="vm.eliminarGasto(gasto.id)">🗑️</button>
+            </td>
+          </tr>
+          <tr *ngIf="!(gastosFiltrados && gastosFiltrados.length)">
+            <td colspan="5" class="empty-cell">No hay gastos registrados</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ============ EMBARGOS LEGALES ============ -->
+    <div class="card">
+      <h3>Embargos Legales</h3>
+      
+      <div class="search-bar">
+        <input type="text" placeholder="Buscar Embargo" (keyup)="filtrarEmbargos($event.target.value)">
+        <span class="icon">🔍</span>
+      </div>
+
+      <button class="btn-create" (click)="mostrarFormEmbargo()">
+        Crear Embargo <span class="icon">+</span>
+      </button>
+
+      <!-- Formulario crear embargo -->
+      <div *ngIf="mostrandoFormEmbargo" class="form-modal">
+        <div class="form-content">
+          <h4>Nuevo Embargo</h4>
+          <input type="text" placeholder="Tipo de Bien" [(ngModel)]="nuevoEmbargo.tipoBien" class="form-input">
+          <input type="number" placeholder="Valor del Bien" [(ngModel)]="nuevoEmbargo.valorBien" class="form-input">
+          <input type="date" [(ngModel)]="nuevoEmbargo.fechaEmbargo" class="form-input">
+          <textarea placeholder="Descripción" [(ngModel)]="nuevoEmbargo.descripcion" class="form-input"></textarea>
+          <div class="form-buttons">
+            <button class="btn-success" (click)="guardarEmbargo()">Guardar</button>
+            <button class="btn-secondary" (click)="cancelarFormEmbargo()">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla embargos -->
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Tipo de Bien</th>
+            <th>Valor del Bien</th>
+            <th>Fecha de Embargo</th>
+            <th>Descripción</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let embargo of embargosFiltrados">
+            <td>{{embargo.tipoBien}}</td>
+            <td>${{embargo.valorBien}}</td>
+            <td>{{embargo.fechaEmbargo}}</td>
+            <td>{{embargo.descripcion}}</td>
+            <td>
+              <button class="btn-delete" (click)="vm.eliminarEmbargo(embargo.id)">🗑️</button>
+            </td>
+          </tr>
+          <tr *ngIf="!(embargosFiltrados && embargosFiltrados.length)">
+            <td colspan="5" class="empty-cell">No hay embargos registrados</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
   </div>
 
 </div>
