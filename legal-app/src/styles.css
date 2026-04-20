@@ -92,11 +92,25 @@ h3 {
 }
 
 .item {
-  border: 1px solid #dcdcdc;
-  padding: 15px;
-  margin-top: 10px;
-  border-radius: 8px;
-  background: #fafafa;
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  transition: all 0.2s ease;
+}
+
+/* efecto hover tipo sistema */
+.item:hover {
+  box-shadow: 20px 50px 20px rgba(43, 150, 150, 0.08);
+
+}
+
+/* fila principal tipo tabla */
+.table-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 .title {
@@ -107,7 +121,19 @@ h3 {
 
 .actions {
   display: flex;
+  flex-direction: column;
   gap: 8px;
+  align-items: flex-end; 
+}
+
+.actions button {
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s;
+   width: 120px; 
 }
 
 /* ================= INPUT ================= */
@@ -142,6 +168,9 @@ button {
   background-color: #ffc107;
 }
 
+.actions button:hover {
+  opacity: 0.85;
+}
 /* ================= DETAIL ================= */
 
 .card h4 {
@@ -172,4 +201,38 @@ button {
   margin: 10px auto 20px auto;
   display: block;
   transform: rotate(0deg);
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.search-container input {
+
+  padding: 8px;
+  width: 300px;
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.search-container .icon {
+  position: relative;
+  right: 50px;
+  font-size: 14px;
+  color: #888;
+}
+
+
+.meta-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
 }

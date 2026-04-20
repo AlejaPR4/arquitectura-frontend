@@ -28,7 +28,8 @@ export class DetailProcessComponent implements OnInit {
 
   this.vm.procesoSeleccionado$.subscribe(data => {
     this.proceso = data;
+    this.cdr.detectChanges(); 
   });
-  this.cdr.detectChanges(); 
+  
 }
 }

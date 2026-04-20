@@ -16,7 +16,9 @@ export class CreateProcessComponent {
     id: 0,
     nombre: '',
     estado: '',
-    abogado: ''
+    abogado: '',
+    juzgado: '',
+    monto: ''
   };
 
   constructor(

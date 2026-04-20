@@ -4,4 +4,6 @@ export interface Proceso {
   nombre: string;
   estado: string;
   abogado: string;
+  juzgado: string;
+  monto: string;
 }

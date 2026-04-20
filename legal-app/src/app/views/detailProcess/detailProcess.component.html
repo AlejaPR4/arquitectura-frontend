@@ -1,9 +1,14 @@
 <div class="container" *ngIf="proceso">
 
   <div class="card">
-    <h3>{{proceso.nombre}}</h3>
-    <p><b>Estado:</b> {{proceso.estado}}</p>
-    <p><b>Abogado:</b> {{proceso.abogado}}</p>
+    <h3>Información del Proceso</h3>
+
+    <div class="row">
+      <div><b>Estado:</b> {{proceso.estado}}</div>
+      <div><b>Abogado:</b> {{proceso.abogado}}</div>
+      <div><b>Juzgado:</b> {{proceso.juzgado}}</div>
+      <div><b>Monto:</b> ${{proceso.monto}}</div>
+    </div>
   </div>
 
   <div class="card">

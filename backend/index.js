@@ -5,19 +5,16 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// 🔹 Datos en memoria (siempre disponibles)
 let procesos = [
-  { id: 1, nombre: "Proceso 1", estado: "Activo", abogado: "Juan" },
-  { id: 2, nombre: "Proceso 2", estado: "Finalizado", abogado: "Maria" }
+  { id: 1, nombre: "Proceso 1", estado: "Activo", abogado: "Juan", juzgado: "Numero 12", monto: "150.345" },
+  { id: 2, nombre: "Proceso 2", estado: "Finalizado", abogado: "Maria", juzgado: "Numero 125", monto: "356.345"  }
 ];
 
-// 🔹 GET ALL (IMPORTANTE: siempre responde)
 app.get('/procesos', (req, res) => {
-  console.log('GET /procesos'); // 👈 para verificar
+  console.log('GET /procesos');
   res.status(200).json(procesos);
 });
 
-// 🔹 GET BY ID
 app.get('/procesos/:id', (req, res) => {
   const id = parseInt(req.params.id);
   const proceso = procesos.find(p => p.id === id);
@@ -29,7 +26,6 @@ app.get('/procesos/:id', (req, res) => {
   res.json(proceso);
 });
 
-// 🔹 POST
 app.post('/procesos', (req, res) => {
   const nuevo = {
     id: Date.now(),
@@ -43,7 +39,6 @@ app.post('/procesos', (req, res) => {
   res.status(201).json(nuevo);
 });
 
-// 🔥 ARRANQUE SEGURO
 app.listen(3000, () => {
-  console.log('🚀 API corriendo en http://localhost:3000');
+  console.log('API corriendo en http://localhost:3000');
 });
