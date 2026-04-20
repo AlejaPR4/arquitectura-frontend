@@ -1,29 +1,71 @@
-<div class="container" *ngIf="proceso">
+<div class="container">
 
-  <div class="card">
-    <h3>Información del Proceso</h3>
+  <!-- ESTADO: CARGANDO -->
+  <div *ngIf="(vm.loading$ | async)" class="state-container loading">
+    <div class="spinner"></div>
+    <p>Cargando proceso...</p>
+  </div>
 
-    <div class="row">
-      <div><b>Estado:</b> {{proceso.estado}}</div>
-      <div><b>Abogado:</b> {{proceso.abogado}}</div>
-      <div><b>Juzgado:</b> {{proceso.juzgado}}</div>
-      <div><b>Monto:</b> ${{proceso.monto}}</div>
+  <!-- ESTADO: ERROR -->
+  <div *ngIf="(vm.error$ | async) as error" class="state-container error">
+    <p class="error-icon">⚠️</p>
+    <p class="error-message">{{ error }}</p>
+    <button class="btn-secondary" [routerLink]="['/list']">
+      Volver al listado
+    </button>
+  </div>
+
+  <!-- ESTADO: PROCESO VACÍO / NO ENCONTRADO -->
+  <div *ngIf="(!(vm.loading$ | async) && !(vm.error$ | async) && !(vm.procesoSeleccionado$ | async))" class="state-container empty">
+    <p class="empty-icon">📭</p>
+    <p class="empty-message">No se encontró el proceso</p>
+    <button class="btn-secondary" [routerLink]="['/list']">
+      Volver al listado
+    </button>
+  </div>
+
+  <!-- ESTADO: PROCESO CARGADO -->
+  <div *ngIf="(vm.procesoSeleccionado$ | async) as proceso">
+
+    <div class="card">
+      <h3>Información del Proceso</h3>
+
+      <div class="row">
+        <div><b>Nombre:</b> {{proceso.nombre}}</div>
+        <div><b>Estado:</b> {{proceso.estado}}</div>
+        <div><b>Abogado:</b> {{proceso.abogado}}</div>
+        <div><b>Juzgado:</b> {{proceso.juzgado}}</div>
+        <div><b>Monto:</b> ${{proceso.monto}}</div>
+      </div>
+
+      <div style="margin-top: 15px;">
+        <button class="btn-primary" [routerLink]="['/edit', proceso.id]">
+          Editar Proceso
+        </button>
+        <button class="btn-secondary" [routerLink]="['/list']" style="margin-left: 10px;">
+          Volver al listado
+        </button>
+      </div>
     </div>
-  </div>
 
-  <div class="card">
-    <h4>Etapas</h4>
-    <button class="btn-primary">Agregar</button>
-  </div>
+    <div class="card">
+      <h4>Etapas</h4>
+      <p class="section-placeholder">Por implementar: Gestión de etapas del proceso</p>
+      <button class="btn-primary">Agregar Etapa</button>
+    </div>
 
-  <div class="card">
-    <h4>Gastos</h4>
-    <button class="btn-primary">Agregar</button>
-  </div>
+    <div class="card">
+      <h4>Gastos</h4>
+      <p class="section-placeholder">Por implementar: Registro de gastos asociados</p>
+      <button class="btn-primary">Agregar Gasto</button>
+    </div>
 
-  <div class="card">
-    <h4>Embargos</h4>
-    <button class="btn-primary">Agregar</button>
+    <div class="card">
+      <h4>Embargos</h4>
+      <p class="section-placeholder">Por implementar: Control de embargos y limitaciones</p>
+      <button class="btn-primary">Agregar Embargo</button>
+    </div>
+
   </div>
 
 </div>

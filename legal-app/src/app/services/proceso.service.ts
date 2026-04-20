@@ -26,4 +26,9 @@ export class ProcesoService {
   getProcesoById(id: number): Observable<Proceso> {
     return this.http.get<Proceso>(`${this.api}/${id}`);
   }
+
+  // 🔹 Actualizar proceso
+  actualizarProceso(id: number, data: Proceso): Observable<Proceso> {
+    return this.http.put<Proceso>(`${this.api}/${id}`, data);
+  }
 }

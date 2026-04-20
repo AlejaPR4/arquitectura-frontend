@@ -17,42 +17,69 @@
 
     <div class="row" style="margin-bottom:15px;">
       <h3>Procesos Legales</h3>
-
     </div>
 
-    <div class="search-container">
-    <input type="text" placeholder="Buscar proceso">
-    <span class="icon">🔍</span>
-      <button class="btn-primary" routerLink="/create">
-        Crear Proceso +
+    <!-- ESTADO: CARGANDO -->
+    <div *ngIf="(vm.loading$ | async)" class="state-container loading">
+      <div class="spinner"></div>
+      <p>Cargando procesos...</p>
+    </div>
+
+    <!-- ESTADO: ERROR -->
+    <div *ngIf="(vm.error$ | async) as error" class="state-container error">
+      <p class="error-icon">⚠️</p>
+      <p class="error-message">{{ error }}</p>
+      <button class="btn-secondary" (click)="vm.cargarProcesos()">
+        Reintentar
       </button>
     </div>
 
+    <!-- ESTADO: NORMAL (Búsqueda y lista) -->
+    <div *ngIf="!(vm.loading$ | async) && !(vm.error$ | async)" class="content">
+      
+      <div class="search-container">
+        <input 
+          type="text" 
+          placeholder="Buscar por nombre o estado"
+          (keyup)="vm.setFiltro($event.target.value)">
+        <span class="icon">🔍</span>
+        <button class="btn-primary" routerLink="/create">
+          Crear Proceso +
+        </button>
+      </div>
 
-    <div *ngFor="let p of procesos" class="item">
+      <!-- ESTADO: LISTA VACÍA -->
+      <div *ngIf="(vm.procesosFiltrados$ | async)?.length === 0" class="state-container empty">
+        <p class="empty-icon">📋</p>
+        <p class="empty-message">No hay procesos para mostrar</p>
+        <button class="btn-primary" routerLink="/create">
+          Crear el primer proceso
+        </button>
+      </div>
 
-      <div class="row table-row">
-
-        <!-- INFO -->
-        <div class="info">
-          <div class="title">{{p.nombre}}</div>
-
-          <div class="meta-row">
-            <div>Estado: {{p.estado}}</div>
-            <div>Abogado: {{p.abogado}}</div>
+      <!-- ESTADO: PROCESOS CARGADOS -->
+      <div *ngIf="(vm.procesosFiltrados$ | async)?.length ?? 0 > 0">
+        <div *ngFor="let p of (vm.procesosFiltrados$ | async)" class="item">
+          <div class="row table-row">
+            <!-- INFO -->
+            <div class="info">
+              <div class="title">{{p.nombre}}</div>
+              <div class="meta-row">
+                <div>Estado: {{p.estado}}</div>
+                <div>Abogado: {{p.abogado}}</div>
+              </div>
+            </div>
+            <!-- BOTONES -->
+            <div class="actions">
+              <button class="btn-success" [routerLink]="['/detail', p.id]">
+                Ver detalle
+              </button>
+              <button class="btn-warning" [routerLink]="['/edit', p.id]">
+                Modificar
+              </button>
+            </div>
           </div>
         </div>
-
-        <!-- BOTONES -->
-        <div class="actions">
-          <button class="btn-success" [routerLink]="['/detail', p.id]">
-            Ver detalle
-          </button>
-          <button class="btn-warning">
-            Modificar
-          </button>
-        </div>
-
       </div>
 
     </div>

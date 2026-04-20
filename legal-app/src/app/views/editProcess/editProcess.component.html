@@ -1,0 +1,139 @@
+<div class="container">
+
+  <div class="card">
+
+    <h3>Editar Proceso Legal</h3>
+
+    <form [formGroup]="form">
+
+      <!-- NOMBRE -->
+      <div class="form-group" [class.has-error]="hasError('nombre')">
+        <label for="nombre">
+          Nombre del Proceso <span class="required">*</span>
+        </label>
+        <input
+          id="nombre"
+          type="text"
+          formControlName="nombre"
+          placeholder="Ej: Demanda laboral contra empresa X"
+          class="form-control"
+          [class.is-invalid]="hasError('nombre')">
+        <small class="error-message" *ngIf="hasError('nombre')">
+          {{ getErrorMessage('nombre') }}
+        </small>
+      </div>
+
+      <!-- ESTADO -->
+      <div class="form-group" [class.has-error]="hasError('estado')">
+        <label for="estado">
+          Estado <span class="required">*</span>
+        </label>
+        <select
+          id="estado"
+          formControlName="estado"
+          class="form-control"
+          [class.is-invalid]="hasError('estado')">
+          <option value="">-- Seleccionar estado --</option>
+          <option value="Activo">Activo</option>
+          <option value="Pausado">Pausado</option>
+          <option value="Finalizado">Finalizado</option>
+          <option value="Suspendido">Suspendido</option>
+        </select>
+        <small class="error-message" *ngIf="hasError('estado')">
+          {{ getErrorMessage('estado') }}
+        </small>
+      </div>
+
+      <!-- ABOGADO -->
+      <div class="form-group" [class.has-error]="hasError('abogado')">
+        <label for="abogado">
+          Abogado Asignado <span class="required">*</span>
+        </label>
+        <input
+          id="abogado"
+          type="text"
+          formControlName="abogado"
+          placeholder="Ej: Juan Pérez García"
+          class="form-control"
+          [class.is-invalid]="hasError('abogado')">
+        <small class="error-message" *ngIf="hasError('abogado')">
+          {{ getErrorMessage('abogado') }}
+        </small>
+      </div>
+
+      <!-- JUZGADO -->
+      <div class="form-group" [class.has-error]="hasError('juzgado')">
+        <label for="juzgado">
+          Juzgado
+        </label>
+        <input
+          id="juzgado"
+          type="text"
+          formControlName="juzgado"
+          placeholder="Ej: Juzgado Civil No. 5"
+          class="form-control"
+          [class.is-invalid]="hasError('juzgado')">
+        <small class="error-message" *ngIf="hasError('juzgado')">
+          {{ getErrorMessage('juzgado') }}
+        </small>
+      </div>
+
+      <!-- MONTO -->
+      <div class="form-group" [class.has-error]="hasError('monto')">
+        <label for="monto">
+          Monto (en pesos)
+        </label>
+        <input
+          id="monto"
+          type="text"
+          formControlName="monto"
+          placeholder="Ej: 150000.50"
+          class="form-control"
+          [class.is-invalid]="hasError('monto')">
+        <small class="error-message" *ngIf="hasError('monto')">
+          {{ getErrorMessage('monto') }}
+        </small>
+      </div>
+
+      <!-- INDICADOR DE CAMPOS REQUERIDOS -->
+      <small class="form-hint">
+        <span class="required">*</span> Campos obligatorios
+      </small>
+
+      <br><br>
+
+      <!-- BOTONES -->
+      <div class="form-actions">
+        <button
+          type="button"
+          class="btn-primary"
+          (click)="guardar()"
+          [disabled]="!form.valid || (vm.loading$ | async)">
+          {{ (vm.loading$ | async) ? 'Guardando...' : 'Guardar Cambios' }}
+        </button>
+
+        <button
+          type="button"
+          class="btn-secondary"
+          (click)="cancelar()"
+          [disabled]="(vm.loading$ | async)"
+          style="margin-left: 10px;">
+          Cancelar
+        </button>
+      </div>
+
+      <!-- ESTADO DEL FORMULARIO (para debugging en desarrollo) -->
+      <div style="margin-top: 20px; padding: 10px; background: #f5f5f5; border-radius: 4px;">
+        <small>
+          <strong>Estado:</strong>
+          Válido: {{ form.valid ? '✓' : '✗' }} |
+          Tocado: {{ form.touched ? '✓' : '✗' }} |
+          Sucio: {{ form.dirty ? '✓' : '✗' }}
+        </small>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
