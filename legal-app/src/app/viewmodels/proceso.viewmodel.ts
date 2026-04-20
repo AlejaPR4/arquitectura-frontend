@@ -151,6 +151,126 @@ export class ProcesoViewModel implements OnDestroy {
     this.filtro$.next(texto);
   }
 
+  // ============ OPERACIONES CON ETAPAS ============
+
+  /**
+   * Crea una nueva etapa para el proceso seleccionado
+   */
+  crearEtapa(etapa: any): Observable<any> {
+    const procesoId = this.procesoSeleccionado$.value?.id;
+    if (!procesoId) {
+      return throwError(() => new Error('No hay proceso seleccionado'));
+    }
+
+    this.loading$.next(true);
+    this.error$.next(null);
+
+    return this.service.crearEtapa(procesoId, etapa).pipe(
+      tap((): void => this.cargarProcesoById(procesoId)),
+      catchError((error): Observable<never> => this.handleError('Error al crear etapa')),
+      finalize((): void => this.loading$.next(false))
+    );
+  }
+
+  /**
+   * Elimina una etapa del proceso seleccionado
+   */
+  eliminarEtapa(etapaId: number): Observable<any> {
+    const procesoId = this.procesoSeleccionado$.value?.id;
+    if (!procesoId) {
+      return throwError(() => new Error('No hay proceso seleccionado'));
+    }
+
+    this.loading$.next(true);
+    this.error$.next(null);
+
+    return this.service.eliminarEtapa(procesoId, etapaId).pipe(
+      tap((): void => this.cargarProcesoById(procesoId)),
+      catchError((error): Observable<never> => this.handleError('Error al eliminar etapa')),
+      finalize((): void => this.loading$.next(false))
+    );
+  }
+
+  // ============ OPERACIONES CON GASTOS ============
+
+  /**
+   * Crea un nuevo gasto para el proceso seleccionado
+   */
+  crearGasto(gasto: any): Observable<any> {
+    const procesoId = this.procesoSeleccionado$.value?.id;
+    if (!procesoId) {
+      return throwError(() => new Error('No hay proceso seleccionado'));
+    }
+
+    this.loading$.next(true);
+    this.error$.next(null);
+
+    return this.service.crearGasto(procesoId, gasto).pipe(
+      tap((): void => this.cargarProcesoById(procesoId)),
+      catchError((error): Observable<never> => this.handleError('Error al crear gasto')),
+      finalize((): void => this.loading$.next(false))
+    );
+  }
+
+  /**
+   * Elimina un gasto del proceso seleccionado
+   */
+  eliminarGasto(gastoId: number): Observable<any> {
+    const procesoId = this.procesoSeleccionado$.value?.id;
+    if (!procesoId) {
+      return throwError(() => new Error('No hay proceso seleccionado'));
+    }
+
+    this.loading$.next(true);
+    this.error$.next(null);
+
+    return this.service.eliminarGasto(procesoId, gastoId).pipe(
+      tap((): void => this.cargarProcesoById(procesoId)),
+      catchError((error): Observable<never> => this.handleError('Error al eliminar gasto')),
+      finalize((): void => this.loading$.next(false))
+    );
+  }
+
+  // ============ OPERACIONES CON EMBARGOS ============
+
+  /**
+   * Crea un nuevo embargo para el proceso seleccionado
+   */
+  crearEmbargo(embargo: any): Observable<any> {
+    const procesoId = this.procesoSeleccionado$.value?.id;
+    if (!procesoId) {
+      return throwError(() => new Error('No hay proceso seleccionado'));
+    }
+
+    this.loading$.next(true);
+    this.error$.next(null);
+
+    return this.service.crearEmbargo(procesoId, embargo).pipe(
+      tap((): void => this.cargarProcesoById(procesoId)),
+      catchError((error): Observable<never> => this.handleError('Error al crear embargo')),
+      finalize((): void => this.loading$.next(false))
+    );
+  }
+
+  /**
+   * Elimina un embargo del proceso seleccionado
+   */
+  eliminarEmbargo(embargoId: number): Observable<any> {
+    const procesoId = this.procesoSeleccionado$.value?.id;
+    if (!procesoId) {
+      return throwError(() => new Error('No hay proceso seleccionado'));
+    }
+
+    this.loading$.next(true);
+    this.error$.next(null);
+
+    return this.service.eliminarEmbargo(procesoId, embargoId).pipe(
+      tap((): void => this.cargarProcesoById(procesoId)),
+      catchError((error): Observable<never> => this.handleError('Error al eliminar embargo')),
+      finalize((): void => this.loading$.next(false))
+    );
+  }
+
   // ============ MÉTODOS PRIVADOS ============
 
   /**
