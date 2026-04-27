@@ -10,7 +10,7 @@
   <div *ngIf="(vm.error$ | async) as error" class="state-container error">
     <p class="error-icon">⚠️</p>
     <p class="error-message">{{ error }}</p>
-    <button class="btn-secondary" [routerLink]="['/list']">
+    <button class="btn-secondary" [routerLink]="['../../list']">
       Volver al listado
     </button>
   </div>
@@ -49,10 +49,10 @@
         </div>
       </div>
       <div style="margin-top: 15px;">
-        <button class="btn-primary" [routerLink]="['/edit', proceso.id]">
+        <button class="btn-primary" [routerLink]="['../../edit', proceso.id]">
           Editar Proceso
         </button>
-        <button class="btn-secondary" [routerLink]="['/list']" style="margin-left: 10px;">
+        <button class="btn-secondary" [routerLink]="['../../list']" style="margin-left: 10px;">
           Volver al listado
         </button>
       </div>

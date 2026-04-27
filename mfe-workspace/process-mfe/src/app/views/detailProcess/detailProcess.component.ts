@@ -6,11 +6,9 @@ import { ProcesoViewModel } from '../../viewmodels/proceso.viewmodel';
 import { Etapa, Gasto, Embargo } from '../../models/proceso.model';
 
 @Component({
+  standalone: false,
   selector: 'app-detail-process',
-  standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule],
   templateUrl: './detailProcess.component.html',
-  styleUrl: './detailProcess.component.css'
 })
 export class DetailProcessComponent implements OnInit {
 

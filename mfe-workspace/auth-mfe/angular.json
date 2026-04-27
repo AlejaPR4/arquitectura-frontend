@@ -45,11 +45,12 @@
 									"maximumError": "4kb"
 								}
 							],
-							"outputHashing": "all",
+							"outputHashing": "none",
 							"extraWebpackConfig": "webpack.prod.config.js"
 						},
 						"development": {
 							"buildOptimizer": false,
+							"aot": true,
 							"optimization": false,
 							"vendorChunk": true,
 							"extractLicenses": false,
@@ -63,11 +64,11 @@
 					"builder": "ngx-build-plus:dev-server",
 					"configurations": {
 						"production": {
-							"browserTarget": "auth-mfe:build:production",
+						"buildTarget": "auth-mfe:build:production",
 							"extraWebpackConfig": "webpack.prod.config.js"
 						},
 						"development": {
-							"browserTarget": "auth-mfe:build:development"
+						"buildTarget": "auth-mfe:build:development"
 						}
 					},
 					"defaultConfiguration": "development",
@@ -80,7 +81,7 @@
 				"extract-i18n": {
 					"builder": "ngx-build-plus:extract-i18n",
 					"options": {
-						"browserTarget": "auth-mfe:build",
+						"buildTarget": "auth-mfe:build",
 						"extraWebpackConfig": "webpack.config.js"
 					}
 				},

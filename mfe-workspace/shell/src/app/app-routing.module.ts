@@ -7,8 +7,9 @@ const routes: Routes = [
     path: '',
     loadChildren: () =>
       loadRemoteModule({
-        type: 'module',
+        type: 'script',
         remoteEntry: 'http://localhost:4201/remoteEntry.js',
+        remoteName: 'auth_mfe',
         exposedModule: './Module',
       }).then((m) => m.AppRoutingModule),
   },
@@ -16,8 +17,9 @@ const routes: Routes = [
     path: 'process',
     loadChildren: () =>
       loadRemoteModule({
-        type: 'module',
+        type: 'script',
         remoteEntry: 'http://localhost:4202/remoteEntry.js',
+        remoteName: 'process_mfe',
         exposedModule: './Module',
       }).then((m) => m.AppRoutingModule),
   }

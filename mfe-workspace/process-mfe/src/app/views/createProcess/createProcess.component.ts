@@ -1,15 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, AbstractControl } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { ProcesoViewModel } from '../../viewmodels/proceso.viewmodel';
 
 @Component({
+  standalone: false,
   selector: 'app-create-process',
-  standalone: true,
-  imports: [ReactiveFormsModule, CommonModule],
   templateUrl: './createProcess.component.html',
-  styleUrl: './createProcess.component.css'
 })
 export class CreateProcessComponent implements OnInit {
 
@@ -19,7 +17,8 @@ export class CreateProcessComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     readonly vm: ProcesoViewModel,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute
   ) {}
 
   ngOnInit(): void {
@@ -122,7 +121,7 @@ export class CreateProcessComponent implements OnInit {
       this.vm.crearProceso(proceso).subscribe({
         next: (): void => {
           alert('Proceso creado exitosamente');
-          this.router.navigate(['/list']);
+          this.router.navigate(['../list'], { relativeTo: this.route });
         },
         error: (): void => {
           alert('Error al crear el proceso. Intenta nuevamente.');
@@ -135,6 +134,6 @@ export class CreateProcessComponent implements OnInit {
    * Cancela la creación y vuelve al listado
    */
   cancelar(): void {
-    this.router.navigate(['/list']);
+    this.router.navigate(['../list'], { relativeTo: this.route });
   }
 }

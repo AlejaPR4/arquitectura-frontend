@@ -1,6 +1,6 @@
 const { shareAll, withModuleFederationPlugin } = require('@angular-architects/module-federation/webpack');
 
-module.exports = withModuleFederationPlugin({
+const config = withModuleFederationPlugin({
 
   remotes: {
     "mfeAuth": "http://localhost:4201/remoteEntry.js",
@@ -8,7 +8,11 @@ module.exports = withModuleFederationPlugin({
   },
 
   shared: {
-    ...shareAll({ singleton: true, strictVersion: true, requiredVersion: 'auto' }),
+    ...shareAll({ singleton: true, strictVersion: false, requiredVersion: 'auto' }),
   },
 
 });
+
+config.output.publicPath = 'auto';
+
+module.exports = config;

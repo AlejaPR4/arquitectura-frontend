@@ -4,11 +4,9 @@ import { RouterModule } from '@angular/router';
 import { ProcesoViewModel } from '../../viewmodels/proceso.viewmodel';
 
 @Component({
+  standalone: false,
   selector: 'app-list-process',
-  standalone: true,
-  imports: [CommonModule, RouterModule],
   templateUrl: './listProcess.component.html',
-  styleUrl: './listProcess.component.css'
 })
 export class ListProcessComponent implements OnInit {
 

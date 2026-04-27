@@ -6,11 +6,9 @@ import { ProcesoViewModel } from '../../viewmodels/proceso.viewmodel';
 import { Proceso } from '../../models/proceso.model';
 
 @Component({
+  standalone: false,
   selector: 'app-edit-process',
-  standalone: true,
-  imports: [ReactiveFormsModule, CommonModule],
   templateUrl: './editProcess.component.html',
-  styleUrl: './editProcess.component.css'
 })
 export class EditProcessComponent implements OnInit {
 
@@ -143,7 +141,7 @@ export class EditProcessComponent implements OnInit {
       this.vm.actualizarProceso(this.procesId, procesoActualizado).subscribe({
         next: (): void => {
           alert('Proceso actualizado exitosamente');
-          this.router.navigate(['/detail', this.procesId]);
+          this.router.navigate(['../../detail', this.procesId], { relativeTo: this.route });
         },
         error: (): void => {
           alert('Error al actualizar el proceso. Intenta nuevamente.');
@@ -156,6 +154,6 @@ export class EditProcessComponent implements OnInit {
    * Cancela la edición y vuelve al detalle
    */
   cancelar(): void {
-    this.router.navigate(['/detail', this.procesId]);
+    this.router.navigate(['../../detail', this.procesId], { relativeTo: this.route });
   }
 }

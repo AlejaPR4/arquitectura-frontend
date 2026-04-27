@@ -1,7 +1,8 @@
 import { Directive } from '@angular/core';
 
 @Directive({
-  selector: '[appLoadMfe]'
+  selector: '[appLoadMfe]',
+  standalone: false
 })
 export class LoadMfeDirective {
 

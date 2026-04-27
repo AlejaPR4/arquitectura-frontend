@@ -43,7 +43,7 @@
           placeholder="Buscar por nombre o estado"
           (keyup)="vm.setFiltro($event.target.value)">
         <span class="icon">🔍</span>
-        <button class="btn-primary" routerLink="/create">
+        <button class="btn-primary" routerLink="../create">
           Crear Proceso +
         </button>
       </div>
@@ -52,7 +52,7 @@
       <div *ngIf="(vm.procesosFiltrados$ | async)?.length === 0" class="state-container empty">
         <p class="empty-icon">📋</p>
         <p class="empty-message">No hay procesos para mostrar</p>
-        <button class="btn-primary" routerLink="/create">
+        <button class="btn-primary" routerLink="../create">
           Crear el primer proceso
         </button>
       </div>
@@ -71,10 +71,10 @@
             </div>
             <!-- BOTONES -->
             <div class="actions">
-              <button class="btn-success" [routerLink]="['/detail', p.id]">
+              <button class="btn-success" [routerLink]="['../detail', p.id]">
                 Ver detalle
               </button>
-              <button class="btn-warning" [routerLink]="['/edit', p.id]">
+              <button class="btn-warning" [routerLink]="['../edit', p.id]">
                 Modificar
               </button>
             </div>
